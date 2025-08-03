@@ -1,0 +1,43 @@
+package com.example.studentapi.controller;
+
+import java.util.List;
+
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.studentapi.model.Student;
+import com.example.studentapi.repository.StudentRepository;
+  
+@RestController
+    @RequestMapping("/students")
+public class StudentController {
+     private final StudentRepository repo;
+
+    public StudentController(StudentRepository repo) {
+        this.repo = repo;
+    }
+
+    @GetMapping
+    public List<Student> getAll() {
+        return repo.findAll();
+    }
+     @PostMapping
+    public Student create(@RequestBody Student student) {
+        return repo.save(student);
+    }
+
+    @GetMapping("/{id}")
+    public Student getById(@PathVariable String id) {
+        return repo.findById(id).orElse(null);
+    }
+    
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable String id) {
+        repo.deleteById(id);
+    }
+}
